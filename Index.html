@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - E-Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .user-info {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-completed {
+            background: #6ee7b7;
+            color: #065f46;
+            cursor: default;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .welcome-section h1 {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .course-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .course-description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .course-lessons {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .course-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-available {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: white;
+            background: none;
+            border: none;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            opacity: 0.8;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .lesson-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .lesson-item {
+            padding: 15px;
+            background: #f8fafc;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lesson-number {
+            width: 35px;
+            height: 35px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 3px;
+        }
+
+        .lesson-duration {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .auth-modal .modal-content {
+            max-width: 400px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-top: 15px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .auth-toggle a {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-toggle a:hover {
+            text-decoration: underline;
+        }
+
+        .logged-in-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .modal-content {
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">📚 LearnHub</div>
+            <div class="user-info" id="userInfo">
+                <button class="btn btn-primary" onclick="openAuthModal('login')">Login</button>
+                <button class="btn btn-secondary" onclick="openAuthModal('signup')">Sign Up</button>
+            </div>
+        </header>
+
+        <div class="welcome-section">
+            <h1>Welcome to LearnHub</h1>
+            <p>Discover amazing courses and enhance your skills. Start learning today!</p>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+
+    <!-- Course Detail Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-modal" onclick="closeCourseModal()">&times;</button>
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+            </div>
+            <div class="modal-body">
+                <h3>Course Lessons:</h3>
+                <ul class="lesson-list" id="lessonList"></ul>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCourseModal()">Close</button>
+                <button class="btn btn-success" id="completeBtn" onclick="markAsCompleted()">Mark as Completed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal auth-modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+                <h2 id="authTitle">Login</h2>
+            </div>
+            <div class="modal-body">
+                <form id="authForm" onsubmit="handleAuth(event)">
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" id="authSubmitBtn">Login</button>
+                </form>
+                <div class="auth-toggle">
+                    <span id="authToggleText">Don't have an account? <a onclick="toggleAuthMode()">Sign up</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Course data
+        const courses = [
+            {
+                id: 1,
+                title: "Web Development Fundamentals",
+                description: "Learn HTML, CSS, and JavaScript from scratch. Build beautiful, responsive websites.",
+                icon: "💻",
+                lessons: [
+                    { title: "Introduction to HTML", duration: "30 min" },
+                    { title: "CSS Styling Basics", duration: "45 min" },
+                    { title: "JavaScript Essentials", duration: "60 min" },
+                    { title: "Responsive Design", duration: "40 min" },
+                    { title: "Building Your First Website", duration: "90 min" }
+                ],
+                completed: false
+            },
+            {
+                id: 2,
+                title: "Python for Data Science",
+                description: "Master Python programming and data analysis with NumPy and Pandas.",
+                icon: "🐍",
+                lessons: [
+                    { title: "Python Basics", duration: "40 min" },
+                    { title: "Working with NumPy", duration: "50 min" },
+                    { title: "Data Analysis with Pandas", duration: "60 min" },
+                    { title: "Data Visualization", duration: "45 min" },
+                    { title: "Real-world Project", duration: "120 min" }
+                ],
+                completed: false
+            },
+            {
+                id: 3,
+                title: "Digital Marketing Mastery",
+                description: "Learn SEO, social media marketing, and content strategy to grow your brand.",
+                icon: "📱",
+                lessons: [
+                    { title: "Marketing Fundamentals", duration: "35 min" },
+                    { title: "SEO Best Practices", duration: "55 min" },
+                    { title: "Social Media Strategy", duration: "50 min" },
+                    { title: "Content Marketing", duration: "45 min" },
+                    { title: "Analytics and ROI", duration: "40 min" }
+                ],
+                completed: false
+            }
+        ];
+
+        let currentCourse = null;
+        let currentUser = null;
+        let authMode = 'login';
+
+        // Initialize the app
+        function init() {
+            loadCompletedCourses();
+            renderCourses();
+            checkUserSession();
+        }
+
+        // Load completed courses from memory
+        function loadCompletedCourses() {
+            const completed = JSON.parse(sessionStorage.getItem('completedCourses') || '[]');
+            completed.forEach(id => {
+                const course = courses.find(c => c.id === id);
+                if (course) course.completed = true;
+            });
+        }
+
+        // Save completed courses to memory
+        function saveCompletedCourses() {
+            const completed = courses.filter(c => c.completed).map(c => c.id);
+            sessionStorage.setItem('completedCourses', JSON.stringify(completed));
+        }
+
+        // Render courses
+        function renderCourses() {
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = courses.map(course => `
+                <div class="course-card" onclick="openCourse(${course.id})">
+                    <div class="course-image">${course.icon}</div>
+                    <div class="course-content">
+                        <div class="course-title">${course.title}</div>
+                        <div class="course-description">${course.description}</div>
+                        <div class="course-meta">
+                            <div class="course-lessons">📖 ${course.lessons.length} Lessons</div>
+                            <div class="course-status ${course.completed ? 'status-completed' : 'status-available'}">
+                                ${course.completed ? '✓ Completed' : 'Available'}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Open course detail
+        function openCourse(courseId) {
+            currentCourse = courses.find(c => c.id === courseId);
+            document.getElementById('modalTitle').textContent = currentCourse.title;
+            document.getElementById('modalDescription').textContent = currentCourse.description;
+            
+            const lessonList = document.getElementById('lessonList');
+            lessonList.innerHTML = currentCourse.lessons.map((lesson, index) => `
+                <li class="lesson-item">
+                    <div class="lesson-number">${index + 1}</div>
+                    <div class="lesson-info">
+                        <div class="lesson-title">${lesson.title}</div>
+                        <div class="lesson-duration">⏱️ ${lesson.duration}</div>
+                    </div>
+                </li>
+            `).join('');
+
+            const completeBtn = document.getElementById('completeBtn');
+            if (currentCourse.completed) {
+                completeBtn.textContent = '✓ Completed';
+                completeBtn.className = 'btn btn-completed';
+                completeBtn.disabled = true;
+            } else {
+                completeBtn.textContent = 'Mark as Completed';
+                completeBtn.className = 'btn btn-success';
+                completeBtn.disabled = false;
+            }
+
+            document.getElementById('courseModal').classList.add('active');
+        }
+
+        // Close course modal
+        function closeCourseModal() {
+            document.getElementById('courseModal').classList.remove('active');
+        }
+
+        // Mark course as completed
+        function markAsCompleted() {
+            if (currentCourse && !currentCourse.completed) {
+                currentCourse.completed = true;
+                saveCompletedCourses();
+                renderCourses();
+                
+                const completeBtn = document.getElementById('completeBtn');
+                completeBtn.textContent = '✓ Completed';
+                completeBtn.className = 'btn btn-completed';
+                completeBtn.disabled = true;
+                
+                alert('🎉 Congratulations! You\'ve completed: ' + currentCourse.title);
+            }
+        }
+
+        // Auth functions
+        function openAuthModal(mode) {
+            authMode = mode;
+            document.getElementById('authTitle').textContent = mode === 'login' ? 'Login' : 'Sign Up';
+            document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Login' : 'Sign Up';
+            document.getElementById('authToggleText').innerHTML = mode === 'login' 
+                ? 'Don\'t have an account? <a onclick="toggleAuthMode()">Sign up</a>'
+                : 'Already have an account? <a onclick="toggleAuthMode()">Login</a>';
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+            document.getElementById('authForm').reset();
+        }
+
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'signup' : 'login';
+            openAuthModal(authMode);
+        }
+
+        function handleAuth(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            
+            currentUser = {
+                email: email,
+                name: email.split('@')[0]
+            };
+            
+            sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+            updateUserUI();
+            closeAuthModal();
+            
+            alert(authMode === 'login' ? 'Welcome back!' : 'Account created successfully!');
+        }
+
+        function checkUserSession() {
+            const user = sessionStorage.getItem('currentUser');
+            if (user) {
+                currentUser = JSON.parse(user);
+                updateUserUI();
+            }
+        }
+
+        function updateUserUI() {
+            const userInfo = document.getElementById('userInfo');
+            if (currentUser) {
+                userInfo.innerHTML = `
+                    <div class="logged-in-user">
+                        <div class="user-avatar">${currentUser.name[0].toUpperCase()}</div>
+                        <span>${currentUser.name}</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                `;
+            } else {
+                userInfo.innerHTML = `
+                    <button class="btn btn-primary" onclick="openAuthModal('login')">Login</button>
+                    <button class="btn btn-secondary" onclick="openAuthModal('signup')">Sign Up</button>
+                `;
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            sessionStorage.removeItem('currentUser');
+            updateUserUI();
+            alert('Logged out successfully!');
+        }
+
+        // Initialize app on load
+        init();
+    </script>
+</body>
+</html>
